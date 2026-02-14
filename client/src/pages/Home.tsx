@@ -44,15 +44,15 @@ export default function Home() {
       <section className="relative h-screen flex items-center justify-center overflow-hidden">
         {/* Abstract Background Elements */}
         <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-black/60 z-10" />
-          <div className="absolute inset-0 bg-grid-pattern opacity-20 z-10" />
+          <div className="absolute inset-0 bg-black/80 z-10" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary/20 via-transparent to-transparent opacity-40 z-10" />
+          <div className="absolute inset-0 bg-grid-pattern opacity-10 z-10" />
           
-          {/* Drone/Tech Image */}
-          {/* landing page hero scenic mountain landscape */}
+          {/* Abstract Modern Tech Image */}
           <img
-            src="https://images.unsplash.com/photo-1579829366248-204fe8413f31?q=80&w=2070&auto=format&fit=crop"
-            alt="Drone Technology"
-            className="w-full h-full object-cover grayscale"
+            src="https://images.unsplash.com/photo-1639322537228-f710d846310a?q=80&w=2070&auto=format&fit=crop"
+            alt="Abstract Technology"
+            className="w-full h-full object-cover grayscale opacity-50 blur-sm scale-110"
           />
         </div>
 
@@ -62,18 +62,12 @@ export default function Home() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
+              className="flex flex-col items-center"
             >
-              <div className="inline-flex items-center gap-2 px-3 py-1 mb-6 border border-primary/30 bg-primary/10 rounded-full">
-                <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-                <span className="font-mono text-xs text-primary uppercase tracking-widest">
-                  Innovating for India
-                </span>
-              </div>
-              
-              <h1 className="text-4xl md:text-7xl lg:text-8xl font-display font-bold uppercase leading-tight mb-6 tracking-tight">
-                Strategic <span className="text-outline-white text-transparent stroke-white">Design</span><br />
-                <span className="text-primary">Innovation</span>
-              </h1>
+              <img src="/logo.png" alt="Aksha Logo" className="h-24 md:h-32 w-auto mb-4" />
+              <span className="font-mono text-sm md:text-base text-primary uppercase tracking-[0.4em] mb-12">
+                Integrated Design
+              </span>
               
               <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 font-light leading-relaxed">
                 Pioneering Technology R&D and Critical Infrastructure Security.

@@ -18,15 +18,18 @@ export function Navigation() {
   }, []);
 
   const links = [
-    { href: "/#about", label: "Mission" },
+    { href: "/", label: "Home" },
     { href: "/tech-rd", label: "Tech R&D" },
     { href: "/security-design", label: "Security" },
-    { href: "/#methodology", label: "Methodology" },
     { href: "/#contact", label: "Contact" },
   ];
 
   const handleNavClick = (href: string) => {
     setIsOpen(false);
+    if (href === "/") {
+      window.location.href = "/";
+      return;
+    }
     if (href.startsWith("/#")) {
       if (location === "/") {
         const id = href.split("#")[1];
@@ -51,18 +54,11 @@ export function Navigation() {
     >
       <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2 group cursor-pointer">
-          <div className="relative w-10 h-10 bg-primary flex items-center justify-center transform group-hover:rotate-45 transition-transform duration-300">
-            <Shield className="w-6 h-6 text-white absolute transform -rotate-45 group-hover:rotate-0 transition-transform duration-300" />
-          </div>
-          <div className="flex flex-col">
-            <span className="font-display font-bold text-xl tracking-wider leading-none">
-              AKSHA
-            </span>
-            <span className="font-mono text-[10px] text-muted-foreground tracking-[0.2em] uppercase">
-              Integrated Design
-            </span>
-          </div>
+        <Link href="/" className="flex flex-col items-center gap-1 group cursor-pointer">
+          <img src="/logo.png" alt="Aksha Logo" className="h-10 w-auto" />
+          <span className="font-mono text-[8px] text-muted-foreground tracking-[0.2em] uppercase">
+            Integrated Design
+          </span>
         </Link>
 
         {/* Desktop Nav */}
@@ -86,12 +82,6 @@ export function Navigation() {
               </Link>
             )
           ))}
-          <Button 
-            onClick={() => handleNavClick("/#contact")}
-            className="bg-white text-black hover:bg-primary hover:text-white font-mono uppercase text-xs tracking-widest rounded-none px-6"
-          >
-            Start Project
-          </Button>
         </nav>
 
         {/* Mobile Toggle */}
