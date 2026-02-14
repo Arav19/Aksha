@@ -18,17 +18,26 @@ export function Navigation() {
   }, []);
 
   const links = [
-    { href: "#about", label: "Mission" },
-    { href: "#verticals", label: "Verticals" },
-    { href: "#methodology", label: "Methodology" },
-    { href: "#contact", label: "Contact" },
+    { href: "/#about", label: "Mission" },
+    { href: "/tech-rd", label: "Tech R&D" },
+    { href: "/security-design", label: "Security" },
+    { href: "/#methodology", label: "Methodology" },
+    { href: "/#contact", label: "Contact" },
   ];
 
   const handleNavClick = (href: string) => {
     setIsOpen(false);
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
+    if (href.startsWith("/#")) {
+      if (location === "/") {
+        const id = href.split("#")[1];
+        const element = document.getElementById(id);
+        if (element) {
+          element.scrollIntoView({ behavior: "smooth" });
+        }
+      } else {
+        window.location.href = href;
+      }
+      return;
     }
   };
 
@@ -59,17 +68,26 @@ export function Navigation() {
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-8">
           {links.map((link) => (
-            <button
-              key={link.label}
-              onClick={() => handleNavClick(link.href)}
-              className="text-sm font-mono uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors relative group"
-            >
-              {link.label}
-              <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-primary transition-all duration-300 group-hover:w-full" />
-            </button>
+            link.href.startsWith("/#") ? (
+              <button
+                key={link.label}
+                onClick={() => handleNavClick(link.href)}
+                className="text-sm font-mono uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors relative group"
+              >
+                {link.label}
+                <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-primary transition-all duration-300 group-hover:w-full" />
+              </button>
+            ) : (
+              <Link key={link.label} href={link.href}>
+                <a className="text-sm font-mono uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors relative group">
+                  {link.label}
+                  <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-primary transition-all duration-300 group-hover:w-full" />
+                </a>
+              </Link>
+            )
           ))}
           <Button 
-            onClick={() => handleNavClick("#contact")}
+            onClick={() => handleNavClick("/#contact")}
             className="bg-white text-black hover:bg-primary hover:text-white font-mono uppercase text-xs tracking-widest rounded-none px-6"
           >
             Start Project

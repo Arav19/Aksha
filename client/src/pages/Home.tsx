@@ -181,6 +181,7 @@ export default function Home() {
               icon={<Crosshair className="w-6 h-6" />}
               // drone or underwater vehicle
               image="https://images.unsplash.com/photo-1473968512647-3e447244af8f?q=80&w=2070&auto=format&fit=crop"
+              href="/tech-rd"
               features={[
                 "Unmanned Underwater Vehicles (UUVs)",
                 "Advanced Drone Systems",
@@ -196,6 +197,7 @@ export default function Home() {
               icon={<Shield className="w-6 h-6" />}
               // modern architecture infrastructure
               image="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop"
+              href="/security-design"
               features={[
                 "Critical Infrastructure Security",
                 "GIFT City Gujarat Security Review",
